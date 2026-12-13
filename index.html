@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="STUDYSPACE — Plan Smart. Study Better. Achieve More. A modern student study planner dashboard built with HTML5 and CSS3.">
+  <title>STUDYSPACE — Student Study Planner</title>
+
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome CSS Icons (Pure CSS, no JavaScript) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- =========================================================
+       APP SHELL: Fixed Sidebar + Main Dashboard Area
+       ========================================================= -->
+  <div class="app-shell">
+
+    <!-- =======================================================
+         A. SIDEBAR NAVIGATION
+         ======================================================= -->
+    <aside class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" aria-label="STUDYSPACE Home">
+          <span class="brand-icon" aria-hidden="true">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">STUDYSPACE</span>
+            <span class="brand-tagline">Plan Smart. Study Better.</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary Sections">
+        <ul class="nav-list">
+          <li>
+            <a href="#dashboard" class="nav-link active">
+              <i class="fa-solid fa-house" aria-hidden="true"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#tasks" class="nav-link">
+              <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+              <span>My Tasks</span>
+            </a>
+          </li>
+          <li>
+            <a href="#timetable" class="nav-link">
+              <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+              <span>Study Timetable</span>
+            </a>
+          </li>
+          <li>
+            <a href="#notes" class="nav-link">
+              <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+              <span>My Notes</span>
+            </a>
+          </li>
+          <li>
+            <a href="#progress" class="nav-link">
+              <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+              <span>Progress Tracker</span>
+            </a>
+          </li>
+          <li>
+            <a href="#goals" class="nav-link">
+              <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+              <span>Study Goals</span>
+            </a>
+          </li>
+          <li>
+            <a href="#settings" class="nav-link">
+              <i class="fa-solid fa-gear" aria-hidden="true"></i>
+              <span>Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Focus Badge -->
+      <div class="sidebar-card" aria-label="Daily Study Tip">
+        <div class="sidebar-card-icon" aria-hidden="true">
+          <i class="fa-solid fa-fire"></i>
+        </div>
+        <p class="sidebar-card-title">14-Day Study Streak</p>
+        <p class="sidebar-card-text">Keep your momentum going with 25-minute focus blocks.</p>
+      </div>
+    </aside>
+
+    <!-- =======================================================
+         MAIN CONTENT WRAPPER
+         ======================================================= -->
+    <div class="main-wrapper">
+
+      <!-- =====================================================
+           B. TOP NAVIGATION BAR
+           ===================================================== -->
+      <header class="topbar">
+        <div class="topbar-welcome">
+          <p class="topbar-greeting">Welcome back, Student</p>
+          <p class="topbar-tagline">Plan Smart. Study Better. Achieve More.</p>
+        </div>
+
+        <!-- Visual-only Search Bar -->
+        <form class="search-form" action="#dashboard" method="get" role="search" aria-label="Search study planner (visual demonstration)">
+          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search tasks, notes, subjects..."
+            aria-label="Search tasks, notes, and subjects"
+          >
+        </form>
+
+        <div class="topbar-actions">
+          <div class="date-pill" title="Current Date">
+            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+            <time datetime="2026-12-13">Sun, Dec 13, 2026</time>
+          </div>
+
+          <a href="#tasks" class="notification-btn" aria-label="View pending tasks notifications" title="5 Pending Tasks">
+            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+            <span class="notification-dot" aria-hidden="true"></span>
+          </a>
+
+          <a href="#settings" class="profile-chip" aria-label="Student profile and settings">
+            <img
+              src="assets/images/student-avatar.svg"
+              alt="Student profile avatar"
+              class="profile-avatar"
+              width="40"
+              height="40"
+            >
+            <span class="profile-meta">
+              <span class="profile-name">Alex Morgan</span>
+              <span class="profile-role">CS &amp; Sciences</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <!-- =====================================================
+           DASHBOARD MAIN CONTENT
+           ===================================================== -->
+      <main class="dashboard-content">
+
+        <!-- ===================================================
+             C. HERO / WELCOME SECTION
+             =================================================== -->
+        <section id="dashboard" class="hero-section animate-fade-up" aria-labelledby="hero-heading">
+          <div class="hero-content">
+            <span class="hero-badge">
+              <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+              Daily Focus Dashboard
+            </span>
+            <h1 id="hero-heading" class="hero-title">Good Morning, Student!</h1>
+            <p class="hero-subtitle">Ready to make today productive?</p>
+
+            <!-- Motivational Quote Card -->
+            <blockquote class="quote-card">
+              <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
+              <p class="quote-text">
+                "Success is the sum of small efforts repeated day in and day out."
+              </p>
+            </blockquote>
+
+            <div class="hero-cta-group">
+              <a href="#tasks" class="btn btn-primary">
+                <i class="fa-solid fa-check-double" aria-hidden="true"></i>
+                View Today's Tasks
+              </a>
+              <a href="#timetable" class="btn btn-ghost">
+                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                Check Timetable
+              </a>
+            </div>
+          </div>
+
+          <!-- Decorative Academic Illustration -->
+          <figure class="hero-visual">
+            <div class="hero-ring hero-ring-1" aria-hidden="true"></div>
+            <div class="hero-ring hero-ring-2" aria-hidden="true"></div>
+            <img
+              src="assets/images/study-illustration.svg"
+              alt="Open study book and completed task badge illustration"
+              class="hero-illustration"
+              width="320"
+              height="220"
+            >
+          </figure>
+        </section>
+
+        <!-- ===================================================
+             D. STATISTICS CARDS
+             =================================================== -->
+        <section class="stats-section" aria-label="Weekly Study Overview">
+          <div class="stats-grid">
+
+            <!-- Card 1: Total Study Hours -->
+            <article class="stat-card stat-indigo animate-fade-up">
+              <div class="stat-top">
+                <span class="stat-icon">
+                  <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                </span>
+                <span class="stat-badge stat-badge-up">+12% wk</span>
+              </div>
+              <p class="stat-value">24 hrs</p>
+              <p class="stat-label">Total Study Hours</p>
+              <div class="stat-spark" aria-hidden="true">
+                <span style="--h: 45%"></span>
+                <span style="--h: 65%"></span>
+                <span style="--h: 55%"></span>
+                <span style="--h: 85%"></span>
+                <span style="--h: 95%"></span>
+              </div>
+            </article>
+
+            <!-- Card 2: Completed Tasks -->
+            <article class="stat-card stat-green animate-fade-up">
+              <div class="stat-top">
+                <span class="stat-icon">
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                </span>
+                <span class="stat-badge stat-badge-success">On Track</span>
+              </div>
+              <p class="stat-value">12</p>
+              <p class="stat-label">Completed Tasks</p>
+              <div class="stat-mini-bar" aria-hidden="true">
+                <span class="stat-mini-fill stat-fill-green" style="width: 72%;"></span>
+              </div>
+            </article>
+
+            <!-- Card 3: Pending Tasks -->
+            <article class="stat-card stat-amber animate-fade-up">
+              <div class="stat-top">
+                <span class="stat-icon">
+                  <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+                </span>
+                <span class="stat-badge stat-badge-warn">Due Today</span>
+              </div>
+              <p class="stat-value">05</p>
+              <p class="stat-label">Pending Tasks</p>
+              <div class="stat-mini-bar" aria-hidden="true">
+                <span class="stat-mini-fill stat-fill-amber" style="width: 38%;"></span>
+              </div>
+            </article>
+
+            <!-- Card 4: Weekly Progress -->
+            <article class="stat-card stat-violet animate-fade-up">
+              <div class="stat-top">
+                <span class="stat-icon">
+                  <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                </span>
+                <span class="stat-badge stat-badge-up">Goal 85%</span>
+              </div>
+              <p class="stat-value">75%</p>
+              <p class="stat-label">Weekly Progress</p>
+              <div class="stat-mini-bar" aria-hidden="true">
+                <span class="stat-mini-fill stat-fill-indigo" style="width: 75%;"></span>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- ===================================================
+             TWO-COLUMN GRID: E. TODAY'S TASKS & G. WEEKLY PROGRESS
+             =================================================== -->
+        <div class="dashboard-split">
+
+          <!-- =================================================
+               E. TODAY'S TASKS SECTION
+               ================================================= -->
+          <section id="tasks" class="panel tasks-panel" aria-labelledby="tasks-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="tasks-heading" class="panel-title">
+                  <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+                  Today's Tasks
+                </h2>
+                <p class="panel-subtitle">Click a task to mark it complete for this session (not permanently saved).</p>
+              </div>
+              <span class="pill-count">5 Tasks</span>
+            </div>
+
+            <ul class="task-list">
+              <!-- Task 1 -->
+              <li class="task-item">
+                <input type="checkbox" id="task-1" class="task-checkbox">
+                <label for="task-1" class="task-label">
+                  <span class="checkbox-custom" aria-hidden="true">
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                  <span class="task-details">
+                    <span class="task-name">Complete Chapter 4</span>
+                    <span class="task-meta">
+                      <span class="subject-tag subject-math">Mathematics</span>
+                      <span class="task-time">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        10:00 AM
+                      </span>
+                    </span>
+                  </span>
+                  <span class="priority-badge priority-high">High</span>
+                </label>
+              </li>
+
+              <!-- Task 2 -->
+              <li class="task-item">
+                <input type="checkbox" id="task-2" class="task-checkbox">
+                <label for="task-2" class="task-label">
+                  <span class="checkbox-custom" aria-hidden="true">
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                  <span class="task-details">
+                    <span class="task-name">Revise Motion and Force</span>
+                    <span class="task-meta">
+                      <span class="subject-tag subject-physics">Physics</span>
+                      <span class="task-time">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        12:30 PM
+                      </span>
+                    </span>
+                  </span>
+                  <span class="priority-badge priority-high">High</span>
+                </label>
+              </li>
+
+              <!-- Task 3 -->
+              <li class="task-item">
+                <input type="checkbox" id="task-3" class="task-checkbox" checked>
+                <label for="task-3" class="task-label">
+                  <span class="checkbox-custom" aria-hidden="true">
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                  <span class="task-details">
+                    <span class="task-name">Practice Chemical Equations</span>
+                    <span class="task-meta">
+                      <span class="subject-tag subject-chem">Chemistry</span>
+                      <span class="task-time">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        03:00 PM
+                      </span>
+                    </span>
+                  </span>
+                  <span class="priority-badge priority-medium">Medium</span>
+                </label>
+              </li>
+
+              <!-- Task 4 -->
+              <li class="task-item">
+                <input type="checkbox" id="task-4" class="task-checkbox">
+                <label for="task-4" class="task-label">
+                  <span class="checkbox-custom" aria-hidden="true">
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                  <span class="task-details">
+                    <span class="task-name">HTML Assignment</span>
+                    <span class="task-meta">
+                      <span class="subject-tag subject-cs">Computer Science</span>
+                      <span class="task-time">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        05:00 PM
+                      </span>
+                    </span>
+                  </span>
+                  <span class="priority-badge priority-medium">Medium</span>
+                </label>
+              </li>
+
+              <!-- Task 5 -->
+              <li class="task-item">
+                <input type="checkbox" id="task-5" class="task-checkbox">
+                <label for="task-5" class="task-label">
+                  <span class="checkbox-custom" aria-hidden="true">
+                    <i class="fa-solid fa-check"></i>
+                  </span>
+                  <span class="task-details">
+                    <span class="task-name">Complete Reading Exercise</span>
+                    <span class="task-meta">
+                      <span class="subject-tag subject-eng">English</span>
+                      <span class="task-time">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        07:30 PM
+                      </span>
+                    </span>
+                  </span>
+                  <span class="priority-badge priority-low">Low</span>
+                </label>
+              </li>
+            </ul>
+          </section>
+
+          <!-- =================================================
+               G. WEEKLY PROGRESS SECTION (CSS-Only Chart)
+               ================================================= -->
+          <section id="progress" class="panel progress-panel" aria-labelledby="progress-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="progress-heading" class="panel-title">
+                  <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+                  Weekly Progress
+                </h2>
+                <p class="panel-subtitle">Daily study completion rate (Mon – Sun)</p>
+              </div>
+              <span class="pill-count pill-success">Avg 75%</span>
+            </div>
+
+            <!-- CSS-only Vertical Bar Chart -->
+            <div class="bar-chart" role="img" aria-label="Weekly study progress bar chart from Monday to Sunday: Mon 80%, Tue 65%, Wed 90%, Thu 70%, Fri 85%, Sat 60%, Sun 75%">
+              <div class="chart-grid-lines" aria-hidden="true">
+                <span>100%</span>
+                <span>75%</span>
+                <span>50%</span>
+                <span>25%</span>
+              </div>
+
+              <div class="bars-container">
+                <div class="bar-column">
+                  <span class="bar-percent">80%</span>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-target-met" style="--bar-height: 80%;"></div>
+                  </div>
+                  <span class="bar-day">Mon</span>
+                </div>
+
+                <div class="bar-column">
+                  <span class="bar-percent">65%</span>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-in-progress" style="--bar-height: 65%;"></div>
+                  </div>
+                  <span class="bar-day">Tue</span>
+                </div>
+
+                <div class="bar-column">
+                  <span class="bar-percent">90%</span>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-target-met" style="--bar-height: 90%;"></div>
+                  </div>
+                  <span class="bar-day">Wed</span>
+                </div>
+
+                <div class="bar-column">
+                  <span class="bar-percent">70%</span>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-in-progress" style="--bar-height: 70%;"></div>
+                  </div>
+                  <span class="bar-day">Thu</span>
+                </div>
+
+                <div class="bar-column">
+                  <span class="bar-percent">85%</span>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-target-met" style="--bar-height: 85%;"></div>
+                  </div>
+                  <span class="bar-day">Fri</span>
+                </div>
+
+                <div class="bar-column">
+                  <span class="bar-percent">60%</span>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-light" style="--bar-height: 60%;"></div>
+                  </div>
+                  <span class="bar-day">Sat</span>
+                </div>
+
+                <div class="bar-column">
+                  <span class="bar-percent">75%</span>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-target-met" style="--bar-height: 75%;"></div>
+                  </div>
+                  <span class="bar-day">Sun</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart Legend -->
+            <div class="chart-legend" aria-label="Chart Legend">
+              <span class="legend-item">
+                <span class="legend-dot dot-primary"></span>
+                Goal Met (75%+)
+              </span>
+              <span class="legend-item">
+                <span class="legend-dot dot-secondary"></span>
+                In Progress (65–74%)
+              </span>
+              <span class="legend-item">
+                <span class="legend-dot dot-amber"></span>
+                Light Review (&lt;65%)
+              </span>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ===================================================
+             F. STUDY TIMETABLE
+             =================================================== -->
+        <section id="timetable" class="panel timetable-panel" aria-labelledby="timetable-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="timetable-heading" class="panel-title">
+                <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                Study Timetable
+              </h2>
+              <p class="panel-subtitle">Weekly subject schedule — scroll horizontally on smaller screens</p>
+            </div>
+            <div class="subject-legend" aria-hidden="true">
+              <span class="subject-tag subject-math">Math</span>
+              <span class="subject-tag subject-physics">Physics</span>
+              <span class="subject-tag subject-chem">Chemistry</span>
+              <span class="subject-tag subject-cs">CS</span>
+              <span class="subject-tag subject-eng">English</span>
+            </div>
+          </div>
+
+          <div class="table-scroll" tabindex="0" aria-label="Weekly Study Timetable">
+            <table class="timetable">
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Monday</th>
+                  <th scope="col">Tuesday</th>
+                  <th scope="col">Wednesday</th>
+                  <th scope="col">Thursday</th>
+                  <th scope="col">Friday</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" class="time-slot">09:00 – 10:30</th>
+                  <td>
+                    <div class="session-chip subject-math">
+                      <strong>Mathematics</strong>
+                      <span>Calculus &amp; Algebra</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-physics">
+                      <strong>Physics</strong>
+                      <span>Motion &amp; Force</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-math">
+                      <strong>Mathematics</strong>
+                      <span>Chapter 4 Practice</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-chem">
+                      <strong>Chemistry</strong>
+                      <span>Organic Structures</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-cs">
+                      <strong>Computer Science</strong>
+                      <span>HTML5 Semantics</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <th scope="row" class="time-slot">11:00 – 12:30</th>
+                  <td>
+                    <div class="session-chip subject-eng">
+                      <strong>English</strong>
+                      <span>Reading &amp; Essay</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-cs">
+                      <strong>Computer Science</strong>
+                      <span>CSS Grid Lab</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-physics">
+                      <strong>Physics</strong>
+                      <span>Laws of Energy</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-math">
+                      <strong>Mathematics</strong>
+                      <span>Problem Solving</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-eng">
+                      <strong>English</strong>
+                      <span>Vocabulary Drill</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <th scope="row" class="time-slot">02:00 – 03:30</th>
+                  <td>
+                    <div class="session-chip subject-chem">
+                      <strong>Chemistry</strong>
+                      <span>Chemical Equations</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-math">
+                      <strong>Mathematics</strong>
+                      <span>Formula Review</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-cs">
+                      <strong>Computer Science</strong>
+                      <span>UI Layout Project</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-physics">
+                      <strong>Physics</strong>
+                      <span>Numerical Sets</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-chem">
+                      <strong>Chemistry</strong>
+                      <span>Lab Notes</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <th scope="row" class="time-slot">04:00 – 05:30</th>
+                  <td>
+                    <div class="session-chip subject-cs">
+                      <strong>Computer Science</strong>
+                      <span>Responsive Design</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-eng">
+                      <strong>English</strong>
+                      <span>Literature Summary</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-chem">
+                      <strong>Chemistry</strong>
+                      <span>Reaction Rates</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-eng">
+                      <strong>English</strong>
+                      <span>Grammar Review</span>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="session-chip subject-physics">
+                      <strong>Physics</strong>
+                      <span>Weekly Quiz Prep</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ===================================================
+             H. MY NOTES SECTION
+             =================================================== -->
+        <section id="notes" class="panel notes-panel" aria-labelledby="notes-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="notes-heading" class="panel-title">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                My Notes
+              </h2>
+              <p class="panel-subtitle">Quick-access study summaries and revision sheets</p>
+            </div>
+            <span class="pill-count">4 Notebooks</span>
+          </div>
+
+          <div class="notes-grid">
+            <!-- Note 1 -->
+            <article id="note-math" class="note-card">
+              <div class="note-icon subject-math" aria-hidden="true">
+                <i class="fa-solid fa-square-root-variable"></i>
+              </div>
+              <h3 class="note-title">Mathematics Important Formulas</h3>
+              <p class="note-desc">
+                Condensed sheet covering quadratic equations, derivatives, integration rules, and trigonometric identities.
+              </p>
+              <div class="note-footer">
+                <span class="note-updated">
+                  <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                  Updated 2 days ago
+                </span>
+                <a href="#note-math" class="note-link">
+                  View Notes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- Note 2 -->
+            <article id="note-physics" class="note-card">
+              <div class="note-icon subject-physics" aria-hidden="true">
+                <i class="fa-solid fa-atom"></i>
+              </div>
+              <h3 class="note-title">Physics Key Concepts</h3>
+              <p class="note-desc">
+                Core principles of Newton's laws of motion, momentum conservation, work-energy theorem, and kinematics.
+              </p>
+              <div class="note-footer">
+                <span class="note-updated">
+                  <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                  Updated Yesterday
+                </span>
+                <a href="#note-physics" class="note-link">
+                  View Notes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- Note 3 -->
+            <article id="note-chemistry" class="note-card">
+              <div class="note-icon subject-chem" aria-hidden="true">
+                <i class="fa-solid fa-flask"></i>
+              </div>
+              <h3 class="note-title">Chemistry Revision Notes</h3>
+              <p class="note-desc">
+                Balancing redox reactions, periodic table trends, molarity calculations, and acid-base equilibria.
+              </p>
+              <div class="note-footer">
+                <span class="note-updated">
+                  <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                  Updated 3 days ago
+                </span>
+                <a href="#note-chemistry" class="note-link">
+                  View Notes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- Note 4 -->
+            <article id="note-html" class="note-card">
+              <div class="note-icon subject-cs" aria-hidden="true">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <h3 class="note-title">HTML &amp; CSS Quick Reference</h3>
+              <p class="note-desc">
+                Semantic HTML5 tags, Flexbox alignment cheat sheet, CSS Grid templates, and responsive media queries.
+              </p>
+              <div class="note-footer">
+                <span class="note-updated">
+                  <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                  Updated Today
+                </span>
+                <a href="#note-html" class="note-link">
+                  View Notes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================
+             I. STUDY GOALS SECTION
+             =================================================== -->
+        <section id="goals" class="panel goals-panel" aria-labelledby="goals-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="goals-heading" class="panel-title">
+                <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+                Study Goals
+              </h2>
+              <p class="panel-subtitle">Long-term academic milestones and current completion</p>
+            </div>
+            <span class="pill-count pill-success">4 Active Goals</span>
+          </div>
+
+          <div class="goals-grid">
+            <!-- Goal 1 -->
+            <article class="goal-card">
+              <div class="goal-top">
+                <span class="goal-icon subject-math" aria-hidden="true">
+                  <i class="fa-solid fa-calculator"></i>
+                </span>
+                <span class="goal-percent">80%</span>
+              </div>
+              <h3 class="goal-title">Complete Mathematics syllabus.</h3>
+              <p class="goal-meta">8 of 10 chapters mastered</p>
+              <div class="progress-track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Complete Mathematics syllabus 80%">
+                <div class="progress-fill fill-indigo" style="width: 80%;"></div>
+              </div>
+            </article>
+
+            <!-- Goal 2 -->
+            <article class="goal-card">
+              <div class="goal-top">
+                <span class="goal-icon subject-physics" aria-hidden="true">
+                  <i class="fa-solid fa-magnet"></i>
+                </span>
+                <span class="goal-percent">65%</span>
+              </div>
+              <h3 class="goal-title">Revise Physics chapters.</h3>
+              <p class="goal-meta">13 of 20 topic sets reviewed</p>
+              <div class="progress-track" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Revise Physics chapters 65%">
+                <div class="progress-fill fill-secondary" style="width: 65%;"></div>
+              </div>
+            </article>
+
+            <!-- Goal 3 -->
+            <article class="goal-card">
+              <div class="goal-top">
+                <span class="goal-icon subject-cs" aria-hidden="true">
+                  <i class="fa-solid fa-laptop-code"></i>
+                </span>
+                <span class="goal-percent">90%</span>
+              </div>
+              <h3 class="goal-title">Finish HTML project.</h3>
+              <p class="goal-meta">Final styling &amp; validation</p>
+              <div class="progress-track" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="Finish HTML project 90%">
+                <div class="progress-fill fill-success" style="width: 90%;"></div>
+              </div>
+            </article>
+
+            <!-- Goal 4 -->
+            <article class="goal-card">
+              <div class="goal-top">
+                <span class="goal-icon subject-eng" aria-hidden="true">
+                  <i class="fa-solid fa-feather-pointed"></i>
+                </span>
+                <span class="goal-percent">70%</span>
+              </div>
+              <h3 class="goal-title">Practice English daily.</h3>
+              <p class="goal-meta">21 of 30 days completed</p>
+              <div class="progress-track" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Practice English daily 70%">
+                <div class="progress-fill fill-warning" style="width: 70%;"></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===================================================
+             SETTINGS SECTION (Visual Demonstration Only)
+             =================================================== -->
+        <section id="settings" class="panel settings-panel" aria-labelledby="settings-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="settings-heading" class="panel-title">
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                Planner Settings
+              </h2>
+              <p class="panel-subtitle">Visual preferences layout (static demonstration — no data is saved)</p>
+            </div>
+          </div>
+
+          <form class="settings-grid" action="#settings" method="get">
+            <div class="setting-item">
+              <div>
+                <p class="setting-name">Daily Study Target</p>
+                <p class="setting-desc">Recommended focus duration per day</p>
+              </div>
+              <select class="setting-select" aria-label="Daily Study Target">
+                <option>4 Hours / Day</option>
+                <option selected>5 Hours / Day</option>
+                <option>6 Hours / Day</option>
+              </select>
+            </div>
+
+            <div class="setting-item">
+              <div>
+                <p class="setting-name">Morning Reminder</p>
+                <p class="setting-desc">Visual toggle for daily study digest</p>
+              </div>
+              <label class="switch" aria-label="Toggle Morning Reminder">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-item">
+              <div>
+                <p class="setting-name">Pomodoro Focus Alerts</p>
+                <p class="setting-desc">25-minute study / 5-minute break cycle</p>
+              </div>
+              <label class="switch" aria-label="Toggle Pomodoro Focus Alerts">
+                <input type="checkbox" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </form>
+        </section>
+
+      </main>
+
+      <!-- =====================================================
+           J. MOTIVATIONAL FOOTER
+           ===================================================== -->
+      <footer class="site-footer">
+        <div class="footer-quote-banner">
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+          <p>"Your future is created by what you do today, not tomorrow."</p>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-about">
+            <h3>About STUDYSPACE</h3>
+            <p>
+              STUDYSPACE is a clean, distraction-free student study planner crafted to help learners organize tasks, manage weekly timetables, and track academic goals.
+            </p>
+          </div>
+
+          <div class="footer-links">
+            <h3>Contact</h3>
+            <ul>
+              <li>
+                <a href="mailto:hello@studyspace.edu">
+                  <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                  hello@studyspace.edu
+                </a>
+              </li>
+              <li>
+                <a href="#dashboard">
+                  <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                  Back to Top
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-copy">
+          <p>&copy; 2026 STUDYSPACE. All rights reserved. Built with HTML5 &amp; CSS3.</p>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>
